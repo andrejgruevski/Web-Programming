@@ -25,10 +25,18 @@ public class WorkshopServiceImpl implements WorkshopService {
         return workshopRepository.findAll();
     }
 
+
     @Override
     public List<Workshop> search(String text, Double maxPrice) {
-        return workshopRepository.search(text, maxPrice);
+
+        return workshopRepository.findAll().stream()
+                .filter(w -> text == null || text.isBlank()
+                        || w.getTitle().toLowerCase().contains(text.toLowerCase())
+                        || w.getCategory().toLowerCase().contains(text.toLowerCase()))
+                .filter(w -> maxPrice == null || w.getPrice() <= maxPrice)
+                .toList();
     }
+
     @Override
     public void deleteById(Long id) {
         workshopRepository.deleteById(id);
@@ -117,6 +125,11 @@ public class WorkshopServiceImpl implements WorkshopService {
         return workshopRepository.save(workshop);
     }
 
+
+    @Override
+    public List<Workshop> findAllByInstructor(Long instructorId) {
+        return workshopRepository.findAllByInstructor_Id(instructorId);
+    }
 
 
 }

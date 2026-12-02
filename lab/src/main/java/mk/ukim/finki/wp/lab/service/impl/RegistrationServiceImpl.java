@@ -7,6 +7,7 @@ import mk.ukim.finki.wp.lab.repository.RegistrationRepository;
 import mk.ukim.finki.wp.lab.repository.WorkshopRepository;
 import mk.ukim.finki.wp.lab.service.RegistrationService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class RegistrationServiceImpl implements RegistrationService {
@@ -22,18 +23,28 @@ public class RegistrationServiceImpl implements RegistrationService {
         this.workshopRepository = workshopRepository;
     }
 
+
     @Override
+    @Transactional
     public Registration register(String workshopTitle,
                                  String participantName,
                                  String participantEmail,
                                  int numberOfSeats) {
 
-        if (workshopTitle == null || workshopTitle.isBlank()
-                || participantName == null || participantName.isBlank()
-                || participantEmail == null || participantEmail.isBlank()
-                || numberOfSeats < 1) {
+        if (workshopTitle == null || workshopTitle.isBlank()) {
+            throw new IllegalArgumentException("Workshop is required");
+        }
 
-            throw new IllegalArgumentException("Invalid registration data");
+        if (participantName == null || participantName.isBlank()) {
+            throw new IllegalArgumentException("Name is required");
+        }
+
+        if (participantEmail == null || participantEmail.isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+
+        if (numberOfSeats <= 0) {
+            throw new IllegalArgumentException("Invalid number of seats");
         }
 
         Workshop workshop = workshopRepository.findByTitle(workshopTitle)
@@ -45,14 +56,15 @@ public class RegistrationServiceImpl implements RegistrationService {
         }
 
         workshop.setCapacity(workshop.getCapacity() - numberOfSeats);
+        workshopRepository.save(workshop);
 
-        Registration registration = new Registration(
-                workshopTitle,
-                participantName,
-                participantEmail,
-                numberOfSeats
-        );
+        Registration registration = new Registration();
+        registration.setWorkshop(workshop);
+        registration.setParticipantName(participantName);
+        registration.setParticipantEmail(participantEmail);
+        registration.setNumberOfSeats(numberOfSeats);
 
         return registrationRepository.save(registration);
     }
+
 }

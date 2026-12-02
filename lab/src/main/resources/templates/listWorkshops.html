@@ -111,6 +111,28 @@
         <button type="submit">Search</button>
     </form>
 
+
+    <!-- Filter workshops by instructor -->
+    <form th:action="@{/workshops}" method="GET">
+
+        <h2>Filter by Instructor:</h2>
+
+        <select name="instructorId">
+            <option value="">All Instructors</option>
+
+            <option th:each="instructor : ${instructors}"
+                    th:value="${instructor.id}"
+                    th:text="|${instructor.name} ${instructor.surname}|"
+                    th:selected="${selectedInstructorId != null
+                    and selectedInstructorId == instructor.id}">
+            </option>
+        </select>
+
+        <button type="submit">Filter</button>
+
+    </form>
+
+
     <!-- List and management of workshops -->
     <h2>Available Workshops</h2>
 
