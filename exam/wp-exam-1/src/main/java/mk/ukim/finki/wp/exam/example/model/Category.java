@@ -1,10 +1,27 @@
 package mk.ukim.finki.wp.exam.example.model;
 
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
 public class Category {
 
+    public Category() {}
+
+    public Category(String name) {
+        this.name = name;
+    }
+
+
+    @Id
+    @GeneratedValue
     private Long id;
 
     private String name;
+
+
 
     public Long getId() {
         return id;

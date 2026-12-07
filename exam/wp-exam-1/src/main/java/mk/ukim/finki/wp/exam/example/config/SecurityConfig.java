@@ -1,16 +1,16 @@
 package mk.ukim.finki.wp.exam.example.config;
 
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 
 @Configuration
-public class SecurityConfig extends WebSecurityConfigurerAdapter {
+public class SecurityConfig {
 
-    @Override
-    public void configure(WebSecurity web) throws Exception {
-        // TODO: If you are implementing the security requirements, remove this following line
-        web.ignoring().antMatchers("/**");
+    @Bean
+    public WebSecurityCustomizer webSecurityCustomizer() {
+        // TODO: If you are implementing the security requirements,
+        // remove this following configuration.
+        return web -> web.ignoring().requestMatchers("/**");
     }
-
 }

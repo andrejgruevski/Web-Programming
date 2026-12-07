@@ -1,5 +1,9 @@
 package mk.ukim.finki.wp.exam.example.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "shop_user")
 public class User {
 
     public User() {
@@ -11,10 +15,12 @@ public class User {
         this.role = role;
     }
 
+    @Id
     private String username;
 
     private String password;
 
+    @Enumerated(EnumType.STRING)
     private Role role;
 
     public String getUsername() {

@@ -12,6 +12,7 @@ import java.util.Optional;
  */
 public interface ProductService {
 
+
     /**
      * @return List of all products in the database
      */
