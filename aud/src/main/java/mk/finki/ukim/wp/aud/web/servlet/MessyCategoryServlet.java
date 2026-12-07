@@ -20,8 +20,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "CategoryServlet", urlPatterns = "/servlet/category")
-public class CategoryServlet extends HttpServlet {
+@WebServlet(name = "MessyCategoryServlet", urlPatterns = "/messy/servlet/category")
+public class MessyCategoryServlet extends HttpServlet {
 
     private List<Category> categories;
 
@@ -40,7 +40,7 @@ public class CategoryServlet extends HttpServlet {
         addCategory("Movies", "Movies category");
         addCategory("Books", "Books category");
 
-        getServletContext().setAttribute("categories", categories);
+        getServletContext().setAttribute("messyCategories", categories);
     }
 
     private void addCategory(String name, String description) {
@@ -98,6 +98,6 @@ public class CategoryServlet extends HttpServlet {
 
         addCategory(name, description);
 
-        resp.sendRedirect(req.getContextPath() + "/servlet/category");
+        resp.sendRedirect(req.getContextPath() + "/messy/servlet/category");
     }
 }

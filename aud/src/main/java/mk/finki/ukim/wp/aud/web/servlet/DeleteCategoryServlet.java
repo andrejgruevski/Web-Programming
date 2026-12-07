@@ -23,7 +23,7 @@ public class DeleteCategoryServlet extends HttpServlet {
             String categoryName = name.trim();
 
             categories.removeIf(item ->
-                    item instanceof CategoryServlet.Category category && category.getName().equalsIgnoreCase(categoryName)
+                    item instanceof MessyCategoryServlet.Category category && category.getName().equalsIgnoreCase(categoryName)
             );
         }
 

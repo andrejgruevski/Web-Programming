@@ -156,3 +156,4 @@ public class WorkshopController {
 
 
 }
+//jdbc:h2:mem:workshops
